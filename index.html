@@ -1,0 +1,356 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAFBank Landing Page</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #0f0f0f;
+      color: white;
+      scroll-behavior: smooth; /* smooth scrolling */
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+    }
+    header nav a {
+      margin: 0 15px;
+      color: #ccc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    header nav a:hover {
+      color: #00f6ff;
+    }
+    .btn {
+      background: #00f6ff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      color: black;
+    }
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 60px;
+      background: radial-gradient(circle at top right, #1a1a1a, #0f0f0f);
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    .hero h1 span {
+      color: #00f6ff;
+    }
+    .hero p {
+      color: #aaa;
+      margin-top: 15px;
+      max-width: 400px;
+    }
+    .hero img {
+      width: 420px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0,246,255,0.4);
+    }
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      padding: 60px;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+    .stats h2 {
+      font-size: 32px;
+    }
+    .stats p {
+      color: #aaa;
+      font-size: 14px;
+    }
+    .section {
+      padding: 80px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+    .section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .section h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .section p {
+      color: #aaa;
+      max-width: 500px;
+    }
+    .section img {
+      width: 400px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,246,255,0.3);
+    }
+    .testimonials {
+      padding: 80px 60px;
+      background: #111;
+    }
+    .testimonials h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 60px;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .testimonial {
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,246,255,0.2);
+    }
+    .testimonial p {
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+    .testimonial strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .cta {
+      background: linear-gradient(90deg, #00f6ff, #007bff);
+      text-align: center;
+      padding: 60px;
+      border-radius: 20px;
+      margin: 80px 60px;
+    }
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: black;
+    }
+    .cta p {
+      color: black;
+      margin-bottom: 20px;
+    }
+    footer {
+      background: #0d0d0d;
+      padding: 60px;
+      color: #aaa;
+    }
+    footer h3 {
+      color: white;
+    }
+    footer .columns {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    footer ul li {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    footer ul li a {
+      color: #aaa;
+      text-decoration: none;
+    }
+    footer ul li a:hover {
+      color: #00f6ff;
+    }
+    footer .bottom {
+      border-top: 1px solid #222;
+      margin-top: 30px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    footer .social a {
+      color: white;
+      margin-left: 20px;
+      font-size: 20px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer .social a:hover {
+      color: #00f6ff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h2 style="color:#00f6ff">BAFBank</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div id="home" class="hero">
+    <div>
+      <span style="background:#00f6ff; color:black; padding:5px 15px; border-radius:20px; font-size:12px;">
+        20% DISCOUNT FOR 1 MONTH ACCOUNT
+      </span>
+      <h1>The Next <span>Generation</span><br>Payment Method.</h1>
+      <p>Our team of experts uses a methodology to identify the credit cards most likely to fit your needs. We examine annual percentage rates, fees and more.</p>
+      <a href="#cta"><button class="btn">Get Started</button></a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=500" alt="hero image">
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div><h2>3800+</h2><p>USER ACTIVE</p></div>
+    <div><h2>230+</h2><p>TRUSTED BY COMPANY</p></div>
+    <div><h2>$230M+</h2><p>TRANSACTION</p></div>
+  </div>
+
+  <!-- Section 1 -->
+  <div id="about" class="section">
+    <div>
+      <h2>You do the business, we’ll handle the money.</h2>
+      <p>With the right credit card, you can improve your financial life by building credit, earning rewards, and saving money.</p>
+      <a href="#cta"><button class="btn">Get Started</button></a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=500" alt="feature image">
+  </div>
+
+  <!-- Section 2 -->
+  <div id="features" class="section">
+    <div>
+      <h2>Easily control your billing & invoicing.</h2>
+      <p>With the right credit card, you can improve your financial life by building credit, earning rewards, and saving money.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="billing image">
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div>
+      <h2>Find a better card deal in few easy steps.</h2>
+      <p>Quickly compare offers from top providers and choose the card that best fits your spending habits and financial goals.</p>
+      <a href="#cta"><button class="btn">Get Started</button></a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="analytics image">
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials">
+    <h2>What people are saying about us</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <p>“Money is only a tool. It will take you wherever you wish, but it will not replace you as the driver.”</p>
+        <strong>Shan Muhammad</strong>
+        <span>Founder & Leader</span>
+      </div>
+      <div class="testimonial">
+        <p>“Money makes your life easier. If you're lucky to have it, you're lucky.”</p>
+        <strong>Bashir Ahmad Farooqi</strong>
+        <span>CEO</span>
+      </div>
+      <div class="testimonial">
+        <p>“It is usually people in the money business, finance, and international trade that are really rich.”</p>
+        <strong>Saad Ali Usman</strong>
+        <span>Director General</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div id="cta" class="cta">
+    <h2>Let’s try our service now!</h2>
+    <p>Everything you need to accept card payments and grow your business anywhere on the planet.</p>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin-top:30px;">
+      <!-- App Store -->
+      <a href="https://apps.apple.com/" target="_blank">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" 
+             alt="Download on App Store" 
+             style="height:50px;">
+      </a>
+      <!-- Google Play -->
+      <a href="https://play.google.com/store" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+             alt="Get it on Google Play" 
+             style="height:50px;">
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="columns">
+      <div>
+        <h3>BAFBank</h3>
+        <p>A new way to make the payments easy, reliable and secure.</p>
+      </div>
+      <div>
+        <h4 style="color:white;">Useful Links</h4>
+        <ul>
+          <li><a href="#home">Content</a></li>
+          <li><a href="#features">How it Works</a></li>
+          <li><a href="#cta">Create</a></li>
+          <li><a href="#about">Explore</a></li>
+          <li><a href="#">Terms & Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:white;">Community</h4>
+        <ul>
+          <li><a href="#contact">Help Center</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Suggestions</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Newsletters</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:white;">Partner</h4>
+        <ul>
+          <li><a href="#">Our Partner</a></li>
+          <li><a href="#">Become a Partner</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <p>© 2025 BAFBank. All Rights Reserved.</p>
+      <div class="social">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
