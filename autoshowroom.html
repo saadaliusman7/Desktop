@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SAU MAX - Drive the Future</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header / Nav */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 28px;
+      z-index: 2000;
+    }
+    .brand { font-weight: 800; letter-spacing: 3px; color: #ff2b2b; font-size: 22px; }
+    nav a { margin-left: 22px; color: #ddd; font-size: 15px; }
+    nav a:hover { color: #ff2b2b; }
+
+    main { padding-top: 80px; }
+
+    /* Hero */
+    .hero {
+      min-height: calc(100vh - 80px);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 50px 20px;
+      background: linear-gradient(180deg,#111 0%, #000 60%);
+    }
+    .hero h1 { font-size: 64px; letter-spacing: 6px; margin-bottom: 12px; }
+    .hero p { color: #bbb; max-width: 700px; margin: 0 auto 22px; font-size: 20px; }
+
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 28px;
+      background: #ff2b2b; color:#fff; font-weight:700;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); background: #e02626; }
+
+    section { padding: 80px 20px; text-align: center; }
+    section h2 { font-size: 34px; margin-bottom: 28px; }
+
+    /* Cars grid */
+    .cars {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 24px;
+    }
+    .car-card {
+      background: #0f0f0f; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .car-card:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(0,0,0,0.65); }
+    .car-card img {
+      width: 100%; height: 220px; object-fit: cover;
+    }
+    .car-card h3 { font-size: 22px; margin: 14px 0 6px; }
+    .car-card p { color: #bbb; font-size: 14px; padding: 0 16px 20px; }
+
+    /* About */
+    .about p { color: #c2c2c2; max-width: 850px; margin: 0 auto; font-size: 18px; }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(90deg,#ff2b2b, #000);
+      color: #fff; padding: 70px 20px;
+    }
+    .cta p { margin-bottom: 20px; }
+
+    /* Contact */
+    .contact {
+      background: #0f0f0f;
+      padding: 70px 20px;
+      color: #eaeaea;
+    }
+    .contact-container {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    }
+    .contact-info { text-align: left; }
+    .contact-info a { color: #ff2b2b; display: inline-block; margin: 4px 0; }
+    .socials a { margin-right: 12px; color:#ddd; }
+    form {
+      display: flex; flex-direction: column; gap: 12px;
+      background: #111; padding: 20px; border-radius: 10px;
+    }
+    input, textarea {
+      padding: 12px; border-radius: 8px; border: none;
+      background: #0b0b0b; color: #fff;
+    }
+    textarea { resize: none; height: 120px; }
+    form .btn { border: none; cursor: pointer; }
+    .submit-success { display: none; color: #b6f7c8; font-size: 14px; }
+
+    /* Footer */
+    footer { padding: 20px; text-align: center; color: #777; background: #000; }
+
+    @media (max-width: 860px) {
+      .contact-container { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 46px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="brand">SAU MAX</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#cars">Cars</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div>
+        <h1>SAU MAX</h1>
+        <p>Redefining Performance. Power. Precision. Experience the future of driving today.</p>
+        <a class="btn" href="#cars">Explore Models</a>
+      </div>
+    </section>
+
+    <!-- Cars -->
+    <section id="cars">
+      <h2>Our Cars</h2>
+      <div class="cars">
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1619767886558-efdc7b3a3a3d?ixlib=rb-4.0.3&q=80&w=1200&fit=crop" alt="Phantom X">
+          <h3>Phantom X</h3>
+          <p>Blazing speed meets futuristic design. Engineered for thrill seekers.</p>
+        </div>
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?ixlib=rb-4.0.3&q=80&w=1200&fit=crop" alt="Rogue GT">
+          <h3>Rogue GT</h3>
+          <p>Dynamic handling with a bold statement. Built for the fearless.</p>
+        </div>
+        <div class="car-card">
+          <img src="https://images.unsplash.com/photo-1549921296-3a8b5c63c7e0?ixlib=rb-4.0.3&q=80&w=1200&fit=crop" alt="Eclipse Z">
+          <h3>Eclipse Z</h3>
+          <p>Eco-conscious luxury with unmatched performance and comfort.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <h2>About SAU MAX</h2>
+      <p>
+        SAU MAX is a pioneering car brand pushing the boundaries of innovation.
+        With a legacy of performance and future-driven technology, every SAU MAX
+        is engineered for those who demand the extraordinary. From advanced aerodynamics
+        to intelligent systems, we deliver more than cars — we deliver experiences.
+      </p>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Ready to Drive the Future?</h2>
+      <p>Book your test drive today and feel the power of SAU MAX.</p>
+      <a class="btn" href="#contact">Book Now</a>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h2>Contact Us</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+          <p>Email: <a href="mailto:info@sau-max.com">info@sau-max.com</a></p>
+          <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+          <p>Location: <a href="https://www.google.com/maps/search/?api=1&query=car+dealership" target="_blank">Find us on the map</a></p>
+          <div style="margin-top:14px;">
+            <div style="margin-bottom:6px;">Follow us</div>
+            <div class="socials">
+              <a href="https://facebook.com" target="_blank">Facebook</a>
+              <a href="https://instagram.com" target="_blank">Instagram</a>
+              <a href="https://twitter.com" target="_blank">Twitter (X)</a>
+              <a href="https://youtube.com" target="_blank">YouTube</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Send us a Message</h3>
+          <form id="contactForm" action="#" method="POST" onsubmit="return handleForm(event)">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            <div class="submit-success" id="successMsg">Thanks — your message was sent (simulated).</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> SAU MAX. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleForm(e) {
+      e.preventDefault();
+      const msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+      setTimeout(() => msg.style.display = 'none', 4000);
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
